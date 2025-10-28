@@ -1,0 +1,42 @@
+{% load bootstrap4 %}
+{% load static %}
+<nav class="navbar fixed-top navbar-expand-sm  navbar-light sticky-top">
+    <a class="navbar-brand" href="#"><font color="white"> <strong><img src="{% static 'logo.png' %}"
+            alt="Details" width="50" height="50">&nbsp&nbspDepartment Of Human Resources</strong></font></a>
+
+<div class="navbar-collapse justify-content-end">
+    {% if user.is_superuser%}
+
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link" href="/login/"><strong> Home (オリジン)</strong></a>
+        </li>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+             <strong>Employees (従業員)</strong>
+             </a>
+            <div class="dropdown-menu bg-info" aria-labelledby="navbarDropdownMenuLink">
+             <a class="dropdown-item" href="{% url 'employee_list' %}">Employee List <br> (従業員リスト)</a>
+             
+             <a class="dropdown-item" href="{% url 'employee_create' %}">New Employee <br> (新入社員)</a>
+             
+             </div>
+        </li>
+        <li class="nav-item dropdown">
+             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink"
+             data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+             <strong>Contracts (契約)</strong>
+             </a>
+             <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+             <a class="dropdown-item" href="{% url 'employee_list' %}">Contract List<br> (契約リスト)</a>
+             <a class="dropdown-item" href="{% url 'employee_create' %}">New Contract<br> (新規契約)</a>
+             </div>
+        </li>
+        <li class="nav-item">
+            <strong><a class="nav-link" href="/employees_sec/logout/">Signout (ログアウト)</a></strong>
+        </li>
+    </ul>
+    {% endif %}
+ </div>
+</nav>

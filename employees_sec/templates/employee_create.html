@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% load static %}
+
+{% block head_block %}
+    {{ form.media }}
+{% endblock %}
+
+{% block body_block %}
+<br>
+<h4 align="center"> <font color ="white"> Employees Registeration Form (新入社員 登録フォーム) </font></h4>
+<div class="container">
+    
+    <table  width="800px" height="300px" cellpadding = "10px">
+        <tr>
+            <td>
+                
+            </td>
+            <td>
+                
+            </td>
+
+            <td width="50%">
+              
+    <form method="POST" action="{% url 'employee_create' %}"  enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% bootstrap_form form %}
+
+        </td>    
+        <td>
+            <div class="text-center" align="center">
+                <input type="submit" value="Register( 登録 )" class="btn-action btn btn-primary btn-small">
+                <a href="javascript:history.back()" class="btn btn-primary"> Cancel(キャンセル) </a>
+                </div>
+        </td>
+            
+        </tr>    
+
+    </form>
+
+</table>
+</div>
+{% endblock %}

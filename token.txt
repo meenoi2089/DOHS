@@ -1,0 +1,16 @@
+Set Up Git:
+git config --global user.name "Your Name"
+git config --global user.email "youremail@domain.com"
+
+other commands
+git clone (url)
+git add (file names)
+git commit -m "(committed message)
+git push -u origin main 
+git remote add origin main (url)
+
+FIX: "Support for password authentication was removed. Please use a personal access token instead."
+
+	git clone https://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@github.com/meenoi2089/DOHS.git
+	
+	git clone https://github.com/meenoi2089/tomcat.git

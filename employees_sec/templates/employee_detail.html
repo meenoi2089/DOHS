@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block body_block %}
+<br><br>
+<div >
+    <div>
+        <div><br>
+            <h4> <font color="white">&nbsp&nbsp&nbsp&nbsp&nbspEmployee details (従業員の詳細)</font></h4>
+        </div>
+        <div><br>
+            <table cellpadding="10px" border="2px" align="center" >
+                <tr align="center" >
+                    <td>Name <br>(なまえ)</td>
+                    <td>{{ employee.name }}</td>
+                <tr align="center">
+                    <td>Rank<br>(ランク)</td>
+                    <td>{{ employee.rank }}</td>
+                </tr> 
+                <tr align="center">    
+                    <td>Birthday<br>(たんじょうび)</td>
+                    <td>{{ employee.birthday }}</td>
+                </tr >
+                <tr align="center">
+                    <td>Street<br>(通り)</td>
+                    <td>{{ employee.street }}</td>
+                </tr>
+                <tr align="center">
+                    <td>City<br> (市)</td>
+                    <td>{{ employee.city }} </td>
+                </tr>
+                <tr align="center">
+                    <td>Phone<br>(電話)</td>
+                    <td>{{ employee.phone }}</td>
+                </tr>
+                {% if user.is_superuser %}
+                <tr align="center">
+                    <td>Salary<br>(給料)</td>
+                    <td>{{ employee.salary }}</td> 
+                 {% endif %}   
+                    <td><a href="javascript:history.back()" class="btn"> Back (戻る) </a></td>
+                </tr> 
+                      
+            </table>
+            <br><br>
+               
+        </div>
+    </div>    
+</div>
+{% endblock %}

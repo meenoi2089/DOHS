@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load bootstrap4 %}
+{% load static %}
+
+{% block body_block %}
+<br>
+<div class="container  order">
+    <br>
+    <h2 class="text-center"> <font color="white"><img src="{% static 'logo.png' %}"
+            alt="Details" width="50" height="50"> D.O.H.R ( 人事部 ) </f></h2>
+    <table cellpadding="40px" align="center">
+        <tr>
+        <td>
+            <h5 class="text-center"> <font color="white"> HR Management System </f></h5>
+            <h6 class="text-center"> <font color="white">人的資源管理システム</f></h6> 
+            <br>  </td>
+        <td> 
+            <form method="POST">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            <br>
+            <input type="submit" value="Sign In (ログイン)" class="btn btn-secondary " align="center">
+            </form>
+        </td>
+            
+        </tr>
+
+    </table>
+
+      
+</div>
+
+{% endblock body_block %}

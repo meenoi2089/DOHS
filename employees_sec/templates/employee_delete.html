@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block body_block %}
+<br>
+
+<div class="container">
+    <h2> Do you want to delete employee ? (削除しますか ？) </h2><br>
+    <div>
+        <table cellpadding="10px" border="2px" align="center" bgcolor="skyblue">
+                <tr align="center">
+                    <td>Name <br>(なまえ)</td>
+                    <td>{{ employee.name }}</td>
+                <tr align="center">
+                    <td>Rank<br>(ランク)</td>
+                    <td>{{ employee.rank }}</td>
+                </tr> 
+                <tr align="center">    
+                    <td>Birthday<br>(たんじょうび)</td>
+                    <td>{{ employee.birthday }}</td>
+                </tr >
+                <tr align="center">
+                    <td>Street<br>(通り)</td>
+                    <td>{{ employee.street }}</td>
+                </tr>
+                <tr align="center">
+                    <td>City<br> (市)</td>
+                    <td>{{ employee.city }} </td>
+                </tr>
+                <tr align="center">
+                    <td>Phone<br>(電話)</td>
+                    <td>{{ employee.phone }}</td>
+                </tr>
+                <tr align="center">
+                    <td>Salary<br>(給料)</td>
+                    <td>{{ employee.salary }}</td>
+                </tr> 
+                      
+            </table>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Delete (消去) " class="btn btn-danger">
+        <a href="javascript:history.back()" class="btn btn-info"> Back (戻る) </a>
+    </form>
+</div>
+{% endblock %}
